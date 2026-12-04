@@ -298,37 +298,37 @@ ApiPilot features a modern dark-themed dashboard with a purple accent color and 
 
 Overview of API activity, usage statistics, and platform performance.
 
-![ApiPilot Dashboard](screenshots/Dashboard.png)
+![ApiPilot Dashboard](Screenshots/Dashboard.png)
 
 ### 2. API Management
 
 Register, view, update, and manage your APIs.
 
-![API Management](screenshots/Endpoits.png)
+![API Management](Screenshots/Endpoits.png)
 
 ### 3. API Key Management
 
 Generate, activate, deactivate, and revoke API keys.
 
-![API Key Management](screenshots/apiKeys.png)
+![API Key Management](Screenshots/apiKeys.png)
 
 ### 4. Usage Analytics
 
 Visualize API usage and monitor request activity.
 
-![Usage Analytics](screenshots/Usage.png)
+![Usage Analytics](Screenshots/Usage.png)
 
 ### 5. Rate Limit Management
 
 Configure request limits for individual APIs.
 
-![Rate Limit Management](screenshots/RateLImit.png)
+![Rate Limit Management](Screenshots/RateLImit.png)
 
 ### 6. User Profile
 
 View and update your account information.
 
-![User Profile](screenshots/Profile.png)
+![User Profile](Screenshots/Profile.png)
 
 ---
 
