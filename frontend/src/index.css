@@ -1,0 +1,195 @@
+/* src/index.css */
+
+@import "tailwindcss";
+
+@theme {
+  --color-background: #09090f;
+  --color-sidebar: #0d0b14;
+  --color-card: #15121f;
+  --color-card-border: #29213a;
+
+  --color-primary: #8b5cf6;
+  --color-secondary: #a78bfa;
+  --color-highlight: #c084fc;
+
+  --color-success: #01b574;
+  --color-danger: #ef4444;
+
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #9693a5;
+}
+
+* {
+  @layer base {
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+
+/* Keep browser-autofilled inputs on the dark theme */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #09070f inset;
+  -webkit-text-fill-color: #f8fafc;
+  caret-color: #f8fafc;
+  transition: background-color 5000s ease-in-out 0s;
+}
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at 55% -10%,
+      rgba(139, 92, 246, 0.12),
+      transparent 42%
+    ),
+    #09090f;
+  color: #f8fafc;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: #8b5cf6;
+  color: white;
+}
+
+/* .panel {
+  min-width: 0;
+  background: linear-gradient(
+    145deg,
+    rgba(25, 20, 37, 0.98),
+    rgba(18, 15, 27, 0.98)
+  );
+  border: 1px solid #29213a;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.16);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.panel:hover {
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+} */
+
+.muted {
+  color: #9693a5;
+}
+
+.app-bg {
+  min-height: 100vh;
+  width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #49366f;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8b5cf6;
+}
+
+
+/* =====================================
+   APIPILOT LIGHT THEME
+===================================== */
+
+html.light-theme body {
+  background: #f5f3fa;
+  color: #181525;
+}
+
+/* Main application background */
+html.light-theme .app-bg {
+  background: #f5f3fa;
+}
+
+/* Cards and panels */
+html.light-theme .bg-\[\#15121F\],
+html.light-theme .bg-\[\#15121f\] {
+  background-color: #ffffff;
+}
+
+/* Sidebar and darker sections */
+html.light-theme .bg-\[\#0D0B14\],
+html.light-theme .bg-\[\#0d0b14\] {
+  background-color: #eeeaf5;
+}
+
+/* Borders */
+html.light-theme .border-\[\#29213A\],
+html.light-theme .border-\[\#393047\] {
+  border-color: #ddd6eb;
+}
+
+/* Text */
+html.light-theme .text-white {
+  color: #181525;
+}
+
+html.light-theme .text-gray-300 {
+  color: #393347;
+}
+
+html.light-theme .text-gray-400 {
+  color: #625c70;
+}
+
+html.light-theme .text-gray-500 {
+  color: #777083;
+}
+
+/* Inputs */
+html.light-theme input:not([type="checkbox"]),
+html.light-theme select,
+html.light-theme textarea {
+  background-color: #ffffff;
+  color: #181525;
+  border-color: #ddd6eb;
+}
+
+/* Scrollbar */
+html.light-theme::-webkit-scrollbar-track {
+  background: #f5f3fa;
+}
+
+html.light-theme::-webkit-scrollbar-thumb {
+  background: #b6a5d5;
+}
