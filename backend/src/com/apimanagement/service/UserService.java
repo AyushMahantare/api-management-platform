@@ -24,9 +24,9 @@ public class UserService {
 
     // Register User
     public User registerUser(User user) {
+
         if (userRepository.existsByEmail(user.getEmail())) {
             throw new EmailAlreadyExistsException("Email already registered!");
-        }
         }
 
         // Hash password using BCrypt
