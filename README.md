@@ -16,6 +16,8 @@ ApiPilot brings these capabilities together into one platform.
 
 Users can register, authenticate, register their APIs, generate API keys, manage access, configure rate limits, and monitor API usage through a centralized dashboard.
 
+---
+
 ## ✨ Key Features
 
 ### 🔐 Authentication & Security
@@ -124,6 +126,14 @@ ApiPilot/
 │   │   └── ...
 │   │
 │   └── package.json
+│
+├── screenshots/
+│   ├── Dashboard.png
+│   ├── Endpoits.png
+│   ├── apiKeys.png
+│   ├── Usage.png
+│   ├── RateLImit.png
+│   └── Profile.png
 │
 └── README.md
 ```
@@ -234,9 +244,7 @@ Install dependencies:
 npm install
 ```
 
-Configure the frontend API URL using a local environment file:
-
-Create `frontend/.env.local`:
+Create a local environment file named `.env.local` inside the frontend folder:
 
 ```env
 VITE_API_BASE_URL=http://localhost:8080
@@ -282,29 +290,45 @@ Protected endpoints require JWT authentication unless they use the API key authe
 
 ---
 
-## 🎨 User Interface
+## 🎨 Application Screenshots
 
-ApiPilot uses a modern dark-themed dashboard with a purple accent color.
+ApiPilot features a modern dark-themed dashboard with a purple accent color and a clean, responsive interface.
 
-The interface includes:
+### 1. Dashboard
 
-- Dashboard overview.
-- API management.
-- API key management.
-- Analytics and usage logs.
-- Rate limit configuration.
-- User profile.
-- Application settings.
+Overview of API activity, usage statistics, and platform performance.
 
-**Screenshots:** Add screenshots of your actual application here.
+![ApiPilot Dashboard](screenshots/Dashboard.png)
 
-Recommended screenshots:
-1. Login and registration pages.
-2. Main dashboard.
-3. API management page.
-4. API key management page.
-5. Analytics dashboard.
-6. Rate limits page.
+### 2. API Management
+
+Register, view, update, and manage your APIs.
+
+![API Management](screenshots/Endpoits.png)
+
+### 3. API Key Management
+
+Generate, activate, deactivate, and revoke API keys.
+
+![API Key Management](screenshots/apiKeys.png)
+
+### 4. Usage Analytics
+
+Visualize API usage and monitor request activity.
+
+![Usage Analytics](screenshots/Usage.png)
+
+### 5. Rate Limit Management
+
+Configure request limits for individual APIs.
+
+![Rate Limit Management](screenshots/RateLImit.png)
+
+### 6. User Profile
+
+View and update your account information.
+
+![User Profile](screenshots/Profile.png)
 
 ---
 
@@ -342,9 +366,8 @@ Some planned improvements include:
 
 B.Tech – Computer Science & Engineering
 
-GitHub: [AyushMahantare](https://github.com/AyushMahantare)
-
-Project Repository: [API Management Platform](https://github.com/AyushMahantare/api-management-platform)
+- GitHub: [AyushMahantare](https://github.com/AyushMahantare)
+- Project Repository: [ApiPilot – API Management Platform](https://github.com/AyushMahantare/api-management-platform)
 
 ---
 
