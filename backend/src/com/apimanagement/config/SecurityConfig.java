@@ -82,9 +82,12 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
                 // Public authentication endpoints
+             // Public authentication and status endpoints
                 .requestMatchers(
                     "/api/users/register",
-                    "/api/users/login"
+                    "/api/users/login",
+                    "/api/status",
+                    "/api/test"
                 ).permitAll()
 
                 // Public API key validation
