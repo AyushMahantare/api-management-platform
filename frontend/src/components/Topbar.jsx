@@ -1,5 +1,12 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { Bell, ChevronRight, Menu, Search, Settings } from "lucide-react";
+import {
+  Bell,
+  ChevronRight,
+  Menu,
+  Search,
+  Settings,
+  Network,
+} from "lucide-react";
 
 const titles = {
   "/": "Dashboard",
@@ -71,9 +78,10 @@ export default function Topbar({ onMenu }) {
         <button
           onClick={() => navigate("/profile")}
           aria-label="Open profile"
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-purple-400/40 bg-gradient-to-br from-purple-600 to-violet-400 text-xs font-bold text-white"
+          title="Open profile"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-purple-400/40 bg-gradient-to-br from-purple-600 to-violet-500 text-white shadow-lg shadow-purple-900/30 transition hover:scale-105 hover:shadow-purple-500/30"
         >
-          AM
+          <Network size={19} strokeWidth={2.2} />
         </button>
       </div>
     </header>
