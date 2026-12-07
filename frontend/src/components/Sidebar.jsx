@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   Activity,
@@ -16,7 +17,7 @@ import {
   X,
 } from "lucide-react";
 
-import { logoutUser } from "../services/authService";
+import { logoutUser, getUserProfile } from "../services/authService";
 
 const sections = [
   {
@@ -46,6 +47,35 @@ export default function Sidebar({
   onToggleCollapse,
 }) {
   const navigate = useNavigate();
+
+  // Logged-in user information
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const response = await getUserProfile();
+        setUser(response.data);
+      } catch (error) {
+        console.error("Failed to load sidebar profile:", error);
+      }
+    };
+
+    fetchProfile();
+  }, []);
+
+  // Dynamic user name, initials and role
+  const userName = user?.name || "User";
+
+  const userInitials = userName
+    .split(" ")
+    .filter(Boolean)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+  const userRole = user?.role || "USER";
 
   const hideWhenCollapsed = collapsed ? "lg:hidden" : "";
 
@@ -154,7 +184,7 @@ export default function Sidebar({
             </p>
 
             <a
-              href="http://localhost:8080/swagger-ui/index.html"
+              href="https://api-management-platform-production-f53e575b.up.railway.app/swagger-ui/index.html"
               target="_blank"
               rel="noreferrer"
               className="mt-3 block rounded-lg bg-purple-600 px-3 py-2 text-center text-[11px] font-semibold text-white transition hover:bg-purple-500"
@@ -163,26 +193,25 @@ export default function Sidebar({
             </a>
           </div>
 
-          {/* User Profile */}
+          {/* Dynamic User Profile */}
           <div
             className={`flex items-center gap-3 rounded-xl p-2 ${
               collapsed ? "lg:justify-center" : ""
             }`}
           >
             <div
-              title="Ayush Mahantare"
+              title={userName}
               className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-purple-600 to-violet-400 text-xs font-bold text-white"
             >
-              AM
+              {userInitials || "U"}
             </div>
 
             <div className={`min-w-0 flex-1 ${hideWhenCollapsed}`}>
               <p className="truncate text-xs font-semibold text-white">
-                Ayush Mahantare
+                {userName}
               </p>
-              <p className="truncate text-[11px] text-[#9693A5]">
-                Workspace Admin
-              </p>
+
+              <p className="truncate text-[11px] text-[#9693A5]">{userRole}</p>
             </div>
           </div>
 
