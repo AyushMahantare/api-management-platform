@@ -19,12 +19,12 @@ import BarChartCard from "../components/BarChartCard";
 import MetricTile from "../components/MetricTile";
 import DataTable from "../components/DataTable";
 import ActivityFeed from "../components/ActivityFeed";
-
+import { getUserProfile } from "../services/authService";
 export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [overview, setOverview] = useState(null);
-
+  const [userName, setUserName] = useState("");
   // Read compact dashboard preference
   const [compactMode, setCompactMode] = useState(() => {
     try {
@@ -56,6 +56,19 @@ export default function Dashboard() {
     };
 
     fetchOverview();
+  }, []);
+
+  useEffect(() => {
+    const fetchUserProfile = async () => {
+      try {
+        const response = await getUserProfile();
+        setUserName(response.data.name);
+      } catch (error) {
+        console.error("Failed to fetch user profile:", error);
+      }
+    };
+
+    fetchUserProfile();
   }, []);
 
   // Listen for preference changes
@@ -154,7 +167,7 @@ export default function Dashboard() {
       <div className="flex flex-col gap-4 @2xl:flex-row @2xl:items-end @2xl:justify-between">
         <div>
           <h2 className="text-xl font-semibold tracking-tight text-white">
-            Welcome back, Ayush
+            Welcome back, {userName || "there"}!
           </h2>
 
           <p className="mt-1 text-sm text-text-secondary">

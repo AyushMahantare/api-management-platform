@@ -6,6 +6,7 @@ const api = axios.create({
     "Content-Type": "application/json",
   },
   timeout: 15000,
+  
 });
 
 // Attach JWT token automatically to protected requests.

@@ -22,3 +22,8 @@ export const loginUser = async (credentials) => {
 export const logoutUser = () => {
   localStorage.removeItem("token");
 };
+// Get logged-in user's profile
+export const getUserProfile = async () => {
+  const response = await api.get("/api/users/profile");
+  return response.data;
+};
