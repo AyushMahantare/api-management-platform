@@ -48,10 +48,22 @@ public class ApiKeyAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
 
-        // Skip CORS preflight requests
-        return HttpMethod.OPTIONS.matches(request.getMethod());
-    }
+        String path = request.getRequestURI();
 
+        // Skip CORS preflight requests
+        if (HttpMethod.OPTIONS.matches(request.getMethod())) {
+            return true;
+        }
+
+        // Skip public endpoints
+        return path.equals("/api/status")
+                || path.equals("/api/test")
+                || path.equals("/api/users/register")
+                || path.equals("/api/users/login")
+                || path.startsWith("/swagger-ui/")
+                || path.equals("/swagger-ui.html")
+                || path.startsWith("/v3/api-docs/");
+    }
     @Override
     protected void doFilterInternal(
             HttpServletRequest request,
